@@ -1,0 +1,102 @@
+================ TEST CASES ================
+Test 1: Empty log  (k=3)
+   expected: []
+   sort    : []
+   heap    : []
+   bucket  : []
+   result  : PASS
+Test 2: One transaction  (k=1)
+   expected: [A=1]
+   sort    : [A=1]
+   heap    : [A=1]
+   bucket  : [A=1]
+   result  : PASS
+Test 3: k=1, clear winner  (k=1)
+   expected: [A=3]
+   sort    : [A=3]
+   heap    : [A=3]
+   bucket  : [A=3]
+   result  : PASS
+Test 4: k=1, tie -> alphabetical wins  (k=1)
+   expected: [A=2]
+   sort    : [A=2]
+   heap    : [A=2]
+   bucket  : [A=2]
+   result  : PASS
+Test 5: Tie at the cut-off (all sold once)  (k=2)
+   expected: [A=1, B=1]
+   sort    : [A=1, B=1]
+   heap    : [A=1, B=1]
+   bucket  : [A=1, B=1]
+   result  : PASS
+Test 6: k equals number of products  (k=2)
+   expected: [A=2, B=1]
+   sort    : [A=2, B=1]
+   heap    : [A=2, B=1]
+   bucket  : [A=2, B=1]
+   result  : PASS
+Test 7: k bigger than number of products  (k=10)
+   expected: [A=2, B=1]
+   sort    : [A=2, B=1]
+   heap    : [A=2, B=1]
+   bucket  : [A=2, B=1]
+   result  : PASS
+Test 8: k = 0  (k=0)
+   expected: []
+   sort    : []
+   heap    : []
+   bucket  : []
+   result  : PASS
+Test 9: k negative  (k=-3)
+   expected: []
+   sort    : []
+   heap    : []
+   bucket  : []
+   result  : PASS
+Test 10: Invalid entries are ignored  (k=1)
+   expected: [A=2]
+   sort    : [A=2]
+   heap    : [A=2]
+   bucket  : [A=2]
+   result  : PASS
+Test 11: All the same product  (k=3)
+   expected: [X=5]
+   sort    : [X=5]
+   heap    : [X=5]
+   bucket  : [X=5]
+   result  : PASS
+Test 12: All different products  (k=2)
+   expected: [p1=1, p2=1]
+   sort    : [p1=1, p2=1]
+   heap    : [p1=1, p2=1]
+   bucket  : [p1=1, p2=1]
+   result  : PASS
+Test 13: Store example, k=3  (k=3)
+   expected: [milk=4, bread=3, eggs=3]
+   sort    : [milk=4, bread=3, eggs=3]
+   heap    : [milk=4, bread=3, eggs=3]
+   bucket  : [milk=4, bread=3, eggs=3]
+   result  : PASS
+Test 14: Store example, k=2 (tie cut)  (k=2)
+   expected: [milk=4, bread=3]
+   sort    : [milk=4, bread=3]
+   heap    : [milk=4, bread=3]
+   bucket  : [milk=4, bread=3]
+   result  : PASS
+Test 15: Spaces are trimmed  (k=1)
+   expected: [A=2]
+   sort    : [A=2]
+   heap    : [A=2]
+   bucket  : [A=2]
+   result  : PASS
+
+Passed: 15   Failed: 0
+
+================ BENCHMARK (milliseconds) ================
+n          u         k        | Sort       Heap       Buckets   
+1000000    1000      10       | 0.73       0.36       0.33      
+1000000    99995     10       | 47.05      18.20      11.72     
+1000000    99995     1000     | 47.80      39.87      3.78      
+1000000    99995     10000    | 33.89      38.27      18.22     
+1000000    99995     50000    | 43.76      67.71      25.07     
+2000000    490709    10       | 236.89     68.22      14.72     
