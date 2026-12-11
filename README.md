@@ -25,7 +25,7 @@ Notation: **n** = transactions, **u** = unique products, **k** = products reques
 | `TopKProducts.java` | Source code: counting, the three approaches, 15 test cases and the benchmark |
 | `console_output.txt` | Full program output (test results and benchmark table) |
 | `Case_Study_16_Top-K_Report.pdf` | Final analytical report |
-| `Case_Study_16_Slides.pdf` | 4-slide presentation |
+| `presentation-ppt.pdf` | 4-slide presentation |
 
 ## How to run
 
